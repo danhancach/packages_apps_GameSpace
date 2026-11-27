@@ -49,7 +49,7 @@ import io.chaldeaprjkt.gamespace.R
 import io.chaldeaprjkt.gamespace.data.AppSelectorRepository
 import io.chaldeaprjkt.gamespace.preferences.AppListPreferences
 import io.chaldeaprjkt.gamespace.settings.SettingsActivity
-import io.chaldeaprjkt.gamespace.ui.overscroll.MiuixPreferenceScrollCoordinator
+import io.chaldeaprjkt.gamespace.ui.overscroll.PreferenceScrollCoordinator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -167,7 +167,7 @@ class AppSelectorFragment : Hilt_AppSelectorFragment() {
         if (list.itemDecorationCount == 0) {
             list.addItemDecoration(AppSelectorCardGapDecoration())
         }
-        MiuixPreferenceScrollCoordinator.attach(list)
+        PreferenceScrollCoordinator.attach(list)
 
         // Pad status bar neu dang embedded trong SettingsActivity; standalone AppSelectorActivity da co padding root
         (activity as? SettingsActivity)?.applyStatusBarInset(view)
@@ -187,7 +187,7 @@ class AppSelectorFragment : Hilt_AppSelectorFragment() {
 
     override fun onDestroyView() {
         searchInput?.removeTextChangedListener(queryWatcher)
-        recyclerView?.let { MiuixPreferenceScrollCoordinator.detach(it) }
+        recyclerView?.let { PreferenceScrollCoordinator.detach(it) }
         recyclerView = null
         emptyView = null
         loadingView = null

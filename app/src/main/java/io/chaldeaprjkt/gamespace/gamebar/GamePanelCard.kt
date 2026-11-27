@@ -81,7 +81,6 @@ import io.chaldeaprjkt.gamespace.data.SystemSettings
 import io.chaldeaprjkt.gamespace.gamebar.brightness.*
 import io.chaldeaprjkt.gamespace.gamebar.fps.*
 import io.chaldeaprjkt.gamespace.gamebar.tiles.*
-import io.chaldeaprjkt.gamespace.ui.overscroll.rememberGamespaceStretchOverscroll
 import io.chaldeaprjkt.gamespace.utils.GameModeUtils
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -187,10 +186,10 @@ fun GamePanelContent(
     // (tranh 2 owner active khi reverse nhanh).
     val gameScrollState = rememberScrollState()
     val systemScrollState = rememberScrollState()
-    val gameStretch = rememberGamespaceStretchOverscroll()
-    val systemStretch = rememberGamespaceStretchOverscroll()
+    val gameStretch = rememberOverscrollEffect()
+    val systemStretch = rememberOverscrollEffect()
     val editScrollState = rememberScrollState()
-    val editStretch = rememberGamespaceStretchOverscroll()
+    val editStretch = rememberOverscrollEffect()
 
     val resolvedMaxHeight = if (maxHeight != Dp.Unspecified) maxHeight else {
         (LocalConfiguration.current.screenHeightDp - 64).dp

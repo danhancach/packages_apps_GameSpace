@@ -11,8 +11,6 @@ mkdir -p "$OUT"
 SOURCES=(
   "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/ui/motion/MiuixTitleMotion.kt"
   "$ROOT/tools/HostMiuixTitleMotionCheck.kt"
-  "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/ui/overscroll/StretchMath.kt"
-  "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/ui/overscroll/MiuixScrollPhase.kt"
   "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/ui/nav/NavIndicatorGeometry.kt"
   "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/ui/gesture/PagerAxisOwnership.kt"
   "$ROOT/app/src/main/java/io/chaldeaprjkt/gamespace/preferences/LibraryListOrder.kt"

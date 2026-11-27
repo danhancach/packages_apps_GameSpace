@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Add-game: CollapsingToolbar large-title + LSPosed-style search pill (duoi title)
-     + preference list (MiuixPreferenceScrollCoordinator attach trong Fragment).
+     + preference list (PreferenceScrollCoordinator attach trong Fragment).
      Provenance pill: .logs/updater-scroll-smoothness-20261109-01/screenshots/lsposed-modules-before.png
      Material search host: /tmp/lsposed-jadx-nav/sources/defpackage/bh0.java (bh0.c) — khong invent Miuix motion.
 -->
@@ -25,8 +25,7 @@
         android:elevation="@dimen/gamespace_appbar_elevation"
         android:outlineAmbientShadowColor="@android:color/transparent"
         android:outlineSpotShadowColor="@android:color/transparent"
-        app:elevation="@dimen/gamespace_appbar_elevation"
-        app:layout_behavior="io.chaldeaprjkt.gamespace.ui.overscroll.MiuixAppBarScrollBehavior">
+        app:elevation="@dimen/gamespace_appbar_elevation">
 
         <io.chaldeaprjkt.gamespace.ui.motion.MiuixCollapsingToolbarLayout
             android:id="@+id/collapsing_toolbar"

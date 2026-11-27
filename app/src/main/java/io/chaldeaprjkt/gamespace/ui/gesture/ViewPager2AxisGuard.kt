@@ -26,7 +26,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.slider.Slider
 import io.chaldeaprjkt.gamespace.ui.gesture.PagerAxisOwnership.Axis
-import io.chaldeaprjkt.gamespace.ui.overscroll.MiuixPreferenceScrollCoordinator
+import io.chaldeaprjkt.gamespace.ui.overscroll.PreferenceScrollCoordinator
 
 /**
  * Bao ViewPager2 — classify axis TRUOC/SAU dispatch theo hop dong ViewGroup.
@@ -225,10 +225,10 @@ class ViewPager2AxisGuard @JvmOverloads constructor(
                             ev.getY(idx),
                             config,
                         )
-                        // Cu chi ngang tiep quan: triet tieu tension truc doc (Miuix §4A.3)
+                        // Stop vertical child flings when horizontal paging takes over.
                         if (PagerAxisOwnership.locksHorizontal(ownership) && !horizontalTakeoverReported) {
                             horizontalTakeoverReported = true
-                            MiuixPreferenceScrollCoordinator.confirmHorizontalTakeoverClearTension()
+                            PreferenceScrollCoordinator.stopChildScrolls()
                         }
                     }
                     // Index mat: giu ownership (khong unlock ngang).

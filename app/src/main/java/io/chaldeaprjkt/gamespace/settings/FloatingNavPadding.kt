@@ -17,7 +17,7 @@ package io.chaldeaprjkt.gamespace.settings
 
 import androidx.preference.PreferenceFragmentCompat
 import io.chaldeaprjkt.gamespace.R
-import io.chaldeaprjkt.gamespace.ui.overscroll.MiuixPreferenceScrollCoordinator
+import io.chaldeaprjkt.gamespace.ui.overscroll.PreferenceScrollCoordinator
 import java.util.concurrent.CopyOnWriteArrayList
 
 /** Chieu cao Compose floating nav — dung de padding preference list. */
@@ -53,6 +53,6 @@ internal fun PreferenceFragmentCompat.applyFloatingBottomNavPadding() {
     val extra = if (measured > 0) measured else fallback
     list.setPadding(list.paddingLeft, list.paddingTop, list.paddingRight, extra)
     list.clipToPadding = false
-    // Miuix phase scroll: AppBar header↔content + stretch subordinate.
-    MiuixPreferenceScrollCoordinator.attach(list)
+    // Register the list for the existing pager fling halt.
+    PreferenceScrollCoordinator.attach(list)
 }

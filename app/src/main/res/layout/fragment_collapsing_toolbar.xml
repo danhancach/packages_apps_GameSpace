@@ -14,7 +14,6 @@
         android:layout_height="wrap_content"
         android:background="?attr/colorSurfaceContainer"
         app:elevation="0dp"
-        app:layout_behavior="io.chaldeaprjkt.gamespace.ui.overscroll.MiuixAppBarScrollBehavior"
         app:liftOnScroll="true">
 
         <io.chaldeaprjkt.gamespace.ui.motion.MiuixCollapsingToolbarLayout
