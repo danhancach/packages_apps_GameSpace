@@ -23,6 +23,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Handler
 import android.os.IBinder
@@ -32,6 +33,7 @@ import android.view.WindowManager
 import com.android.axion.platform.AxPlatformClient
 import dagger.hilt.android.AndroidEntryPoint
 import com.google.gson.Gson
+import androidx.preference.PreferenceManager
 import io.chaldeaprjkt.gamespace.data.AppSettings
 import io.chaldeaprjkt.gamespace.data.GameSession
 import io.chaldeaprjkt.gamespace.data.SystemSettings
@@ -58,6 +60,12 @@ class SessionService : Hilt_SessionService() {
     @Inject lateinit var gson: Gson
 
     private var currentPackage: String? = null
+    private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == AppSettings.KEY_3SCREENSHOT_DISABLE && currentPackage != null) {
+            ThreeFingerStateService.notifyChanged(this)
+        }
+    }
+
     private lateinit var gameManager: GameManager
     private lateinit var sidebar: GameSidebar
     private lateinit var mapperController: MapperController
@@ -71,6 +79,8 @@ class SessionService : Hilt_SessionService() {
     override fun onCreate() {
         super.onCreate()
         Log.d(TAG, "SessionService created")
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .registerOnSharedPreferenceChangeListener(preferenceListener)
 
         platform = AxPlatformClient.getInstance()
         platform.init(this)
@@ -143,6 +153,7 @@ class SessionService : Hilt_SessionService() {
         
         Log.i(TAG, "Starting game session for $packageName")
         currentPackage = packageName
+        ThreeFingerStateService.update(this, packageName)
         
         session.unregister()
         session.register(packageName)
@@ -168,6 +179,7 @@ class SessionService : Hilt_SessionService() {
         restoreAutoDnd()
 
         currentPackage = null
+        ThreeFingerStateService.update(this, null)
     }
 
     private fun applyAutoDnd() {
@@ -203,6 +215,8 @@ class SessionService : Hilt_SessionService() {
 
     override fun onDestroy() {
         Log.d(TAG, "SessionService destroyed")
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .unregisterOnSharedPreferenceChangeListener(preferenceListener)
         stopGameSession()
         tileRepository.onRefreshRateLockChanged = null
         tileRepository.dispose()
