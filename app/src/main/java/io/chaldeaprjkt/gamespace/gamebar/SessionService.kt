@@ -25,9 +25,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.media.AudioManager
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.view.WindowManager
 import com.android.axion.platform.AxPlatformClient
@@ -35,6 +37,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import com.google.gson.Gson
 import androidx.preference.PreferenceManager
 import io.chaldeaprjkt.gamespace.data.AppSettings
+import io.chaldeaprjkt.gamespace.data.GameAudioPolicy
 import io.chaldeaprjkt.gamespace.data.GameSession
 import io.chaldeaprjkt.gamespace.data.SystemSettings
 import io.chaldeaprjkt.gamespace.gamebar.brightness.BrightnessInteractor
@@ -58,6 +61,7 @@ class SessionService : Hilt_SessionService() {
     @Inject lateinit var fpsInteractor: FpsInteractor
     @Inject lateinit var tileRepository: TileRepository
     @Inject lateinit var gson: Gson
+    private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
 
     private var currentPackage: String? = null
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -167,6 +171,16 @@ class SessionService : Hilt_SessionService() {
         sidebar.onGameStart(packageName)
 
         callListener.init()
+
+        // Bao xuong audio: app trong GameSpace bo qua dolby/dsee/360, chi dung dolby for game
+        try {
+            audioManager.setParameters("game_enhancer_active=1")
+            val gameEqOn = Settings.Global.getInt(contentResolver, "dolby_dap_game", 1)
+            audioManager.setParameters("somc_eq_enable=${if (gameEqOn != 0) 1 else 0}")
+            GameAudioPolicy.push(this)
+        } catch (e: Exception) {
+            Log.w(TAG, "khong gui duoc game_enhancer_active=1/somc_eq_enable: ${e.message}")
+        }
     }
 
     private fun stopGameSession() {
@@ -177,6 +191,14 @@ class SessionService : Hilt_SessionService() {
         session.unregister()
         callListener.destroy()
         restoreAutoDnd()
+
+        try {
+            // Khong tat somc_eq_enable khi roi man hinh game: cong tac dolby_dap_game doc lap,
+            // viec ap EQ cho tung stream do somc_game_audio_active tu AudioFlinger quyet dinh.
+            audioManager.setParameters("game_enhancer_active=0")
+        } catch (e: Exception) {
+            Log.w(TAG, "khong gui duoc game_enhancer_active=0: ${e.message}")
+        }
 
         currentPackage = null
         ThreeFingerStateService.update(this, null)
