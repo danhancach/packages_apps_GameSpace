@@ -144,6 +144,7 @@ class TileRepository @Inject constructor(
     }
 
     var onRefreshRateLockChanged: ((Int) -> Unit)? = null
+    var onHspcChanged: (() -> Unit)? = null
 
     private val _gameTileOrder = mutableStateListOf<String>()
     private val _systemTileOrder = mutableStateListOf<String>()
@@ -563,6 +564,7 @@ class TileRepository @Inject constructor(
                     setter = {
                         systemSettings.hspcEnabled = it
                         hspcState.value = it
+                        onHspcChanged?.invoke()
                     }
                 )
             )

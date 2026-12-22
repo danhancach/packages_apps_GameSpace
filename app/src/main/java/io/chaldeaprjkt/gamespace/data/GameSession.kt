@@ -63,6 +63,7 @@ class GameSession @Inject constructor(
             ringerMode = audioManager.ringerModeInternal,
             pulseBassHaptics = systemSettings.pulseBassHaptics,
             hspcEnabled = systemSettings.hspcEnabled,
+            hspcModified = appSettings.autoHspc,
             highTouchPolling = systemSettings.highTouchPollingEnabled,
         )
         if (appSettings.noAutoBrightness) {
@@ -89,6 +90,13 @@ class GameSession @Inject constructor(
         }
     }
 
+    fun markHspcModified() {
+        val current = state ?: return
+        if (!current.hspcModified) {
+            state = current.copy(hspcModified = true)
+        }
+    }
+
     fun unregister() {
         val orig = state?.copy() ?: return
         if (appSettings.noAutoBrightness) {
@@ -104,7 +112,7 @@ class GameSession @Inject constructor(
         if (appSettings.noPulseBassHaptics) {
             systemSettings.pulseBassHaptics = orig.pulseBassHaptics
         }
-        if (appSettings.autoHspc) {
+        if (orig.hspcModified || appSettings.autoHspc) {
             orig.hspcEnabled?.let { systemSettings.hspcEnabled = it }
         }
         if (appSettings.autoHighTouch) {

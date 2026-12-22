@@ -101,6 +101,9 @@ class SessionService : Hilt_SessionService() {
         tileRepository.onRefreshRateLockChanged = { rate ->
             if (currentPackage != null) refreshRateLock.apply(rate)
         }
+        tileRepository.onHspcChanged = {
+            if (currentPackage != null) session.markHspcModified()
+        }
 
         mapperController = MapperController(
             context = this,
@@ -241,6 +244,7 @@ class SessionService : Hilt_SessionService() {
             .unregisterOnSharedPreferenceChangeListener(preferenceListener)
         stopGameSession()
         tileRepository.onRefreshRateLockChanged = null
+        tileRepository.onHspcChanged = null
         tileRepository.dispose()
         gameModeUtils.unbind()
         danmakuService.destroy()

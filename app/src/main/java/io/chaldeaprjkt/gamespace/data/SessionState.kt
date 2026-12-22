@@ -28,5 +28,6 @@ data class SessionState(
     var ringerMode: Int = AudioManager.RINGER_MODE_NORMAL,
     var pulseBassHaptics: Int = 0,
     var hspcEnabled: Boolean? = null,
+    var hspcModified: Boolean = false,
     var highTouchPolling: Boolean? = null,
 )
