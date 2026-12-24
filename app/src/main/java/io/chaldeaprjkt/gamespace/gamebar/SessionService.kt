@@ -41,6 +41,7 @@ import io.chaldeaprjkt.gamespace.data.GameAudioPolicy
 import io.chaldeaprjkt.gamespace.data.GameSession
 import io.chaldeaprjkt.gamespace.data.SystemSettings
 import io.chaldeaprjkt.gamespace.gamebar.brightness.BrightnessInteractor
+import io.chaldeaprjkt.gamespace.gamebar.brightness.ManualBrightnessController
 import io.chaldeaprjkt.gamespace.gamebar.fps.FpsInteractor
 import io.chaldeaprjkt.gamespace.gamebar.mapper.MapperController
 import io.chaldeaprjkt.gamespace.gamebar.tiles.TileRepository
@@ -68,6 +69,12 @@ class SessionService : Hilt_SessionService() {
         if (key == AppSettings.KEY_3SCREENSHOT_DISABLE && currentPackage != null) {
             ThreeFingerStateService.notifyChanged(this)
         }
+        if ((key == AppSettings.KEY_REMEMBER_MANUAL_BRIGHTNESS ||
+                key == AppSettings.KEY_AUTO_BRIGHTNESS_DISABLE) &&
+            currentPackage != null && ::manualBrightness.isInitialized
+        ) {
+            manualBrightness.onPreferenceChanged()
+        }
     }
 
     private lateinit var gameManager: GameManager
@@ -75,6 +82,7 @@ class SessionService : Hilt_SessionService() {
     private lateinit var mapperController: MapperController
     private lateinit var platform: AxPlatformClient
     private lateinit var refreshRateLock: RefreshRateLock
+    private lateinit var manualBrightness: ManualBrightnessController
 
     private var dndEnabledByUs = false
     private var previousDndFilter = NotificationManager.INTERRUPTION_FILTER_ALL
@@ -98,6 +106,7 @@ class SessionService : Hilt_SessionService() {
         val mainHandler = Handler(Looper.getMainLooper())
 
         refreshRateLock = RefreshRateLock(this, windowManager)
+        manualBrightness = ManualBrightnessController(this, appSettings, settings, session)
         tileRepository.onRefreshRateLockChanged = { rate ->
             if (currentPackage != null) refreshRateLock.apply(rate)
         }
@@ -164,6 +173,7 @@ class SessionService : Hilt_SessionService() {
         
         session.unregister()
         session.register(packageName)
+        manualBrightness.onSessionStart()
         
         applyGameModeConfig(packageName)
         
@@ -191,6 +201,7 @@ class SessionService : Hilt_SessionService() {
 
         sidebar.onGameLeave()
         refreshRateLock.release()
+        manualBrightness.onSessionStop()
         session.unregister()
         callListener.destroy()
         restoreAutoDnd()

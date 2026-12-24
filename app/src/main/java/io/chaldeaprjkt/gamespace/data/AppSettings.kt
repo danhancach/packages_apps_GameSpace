@@ -47,6 +47,23 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_AUTO_BRIGHTNESS_DISABLE, true)
         set(it) = db.edit().putBoolean(KEY_AUTO_BRIGHTNESS_DISABLE, it).apply()
 
+    var rememberManualBrightness: Boolean
+        get() = db.getBoolean(KEY_REMEMBER_MANUAL_BRIGHTNESS, true)
+        set(value) = db.edit().putBoolean(KEY_REMEMBER_MANUAL_BRIGHTNESS, value).apply()
+
+    var savedManualBrightness: Float?
+        get() = db.getFloat(KEY_SAVED_MANUAL_BRIGHTNESS, BRIGHTNESS_UNSET)
+            .takeIf { it in 0f..1f }
+        set(value) {
+            val editor = db.edit()
+            if (value != null && value in 0f..1f) {
+                editor.putFloat(KEY_SAVED_MANUAL_BRIGHTNESS, value)
+            } else {
+                editor.remove(KEY_SAVED_MANUAL_BRIGHTNESS)
+            }
+            editor.apply()
+        }
+
     var noThreeScreenshot
         get() = db.getBoolean(KEY_3SCREENSHOT_DISABLE, false)
         set(it) = db.edit().putBoolean(KEY_3SCREENSHOT_DISABLE, it).apply()
@@ -141,6 +158,9 @@ class AppSettings @Inject constructor(private val context: Context) {
     companion object {
         const val KEY_REFRESH_RATE_LOCK = "gamespace_refresh_rate_lock"
         const val KEY_AUTO_BRIGHTNESS_DISABLE = "gamespace_auto_brightness_disabled"
+        const val KEY_REMEMBER_MANUAL_BRIGHTNESS = "gamespace_remember_manual_brightness"
+        const val KEY_SAVED_MANUAL_BRIGHTNESS = "gamespace_saved_manual_brightness"
+        private const val BRIGHTNESS_UNSET = -1f
         const val KEY_3SCREENSHOT_DISABLE = "gamespace_tfgesture_disabled"
         const val KEY_STAY_AWAKE = "gamespace_stay_awake"
         const val KEY_DANMAKU_NOTIFICATION_MODE = "gamespace_danmaku_notification_mode"

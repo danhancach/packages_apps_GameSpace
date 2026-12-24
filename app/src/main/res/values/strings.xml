@@ -32,6 +32,8 @@
     <!-- Auto brightness -->
     <string name="auto_brightness_disabled_title">Disable auto-brightness</string>
     <string name="auto_brightness_disabled_summary">Keep brightness settled while in-game</string>
+    <string name="remember_manual_brightness_title">Remember manual brightness</string>
+    <string name="remember_manual_brightness_summary">Keep manually adjusted brightness across game sessions</string>
 
     <!-- Three finger swipe -->
     <string name="three_screenshot_disabled_summary">Temporary disable three-fingers-swipe gesture while in-game</string>

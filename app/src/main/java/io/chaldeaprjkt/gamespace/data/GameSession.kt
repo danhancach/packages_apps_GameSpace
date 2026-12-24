@@ -59,6 +59,7 @@ class GameSession @Inject constructor(
             packageName = sessionName,
             autoBrightness = systemSettings.autoBrightness,
             statusbarBrightness = systemSettings.statusbarBrightness,
+            brightness = systemSettings.brightness,
             headsup = systemSettings.headsup,
             ringerMode = audioManager.ringerModeInternal,
             pulseBassHaptics = systemSettings.pulseBassHaptics,
@@ -97,8 +98,19 @@ class GameSession @Inject constructor(
         }
     }
 
+    fun markBrightnessModified() {
+        val current = state ?: return
+        if (!current.brightnessModified) {
+            state = current.copy(brightnessModified = true)
+        }
+    }
+
     fun unregister() {
         val orig = state?.copy() ?: return
+        // Khoi phuc do sang goc khi van dang o che do thu cong truoc khi bat lai auto-brightness
+        if (orig.brightnessModified) {
+            orig.brightness?.let { systemSettings.brightness = it }
+        }
         if (appSettings.noAutoBrightness) {
             orig.autoBrightness?.let { systemSettings.autoBrightness = it }
             orig.statusbarBrightness?.let { systemSettings.statusbarBrightness = it }

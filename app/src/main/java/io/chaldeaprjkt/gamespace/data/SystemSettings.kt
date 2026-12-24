@@ -18,9 +18,11 @@ package io.chaldeaprjkt.gamespace.data
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.hardware.display.DisplayManager
 import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.Display
 import io.chaldeaprjkt.gamespace.utils.GameModeUtils
 import javax.inject.Inject
 
@@ -32,6 +34,7 @@ class SystemSettings @Inject constructor(
 ) {
 
     private val resolver = context.contentResolver
+    private val displayManager by lazy { context.getSystemService(DisplayManager::class.java) }
 
     private val wakelock = (context.getSystemService(Context.POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.FULL_WAKE_LOCK, "GameSpace")
@@ -63,6 +66,16 @@ class SystemSettings @Inject constructor(
                 else Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
                 UserHandle.USER_CURRENT
             )
+        }
+
+    // Do sang linear float [0f..1f] cua man hinh chinh qua DisplayManager
+    var brightness: Float?
+        get() = displayManager?.getBrightness(Display.DEFAULT_DISPLAY)
+            ?.takeIf { it in 0f..1f }
+        set(value) {
+            if (value != null && value in 0f..1f) {
+                displayManager?.setBrightness(Display.DEFAULT_DISPLAY, value)
+            }
         }
 
     var statusbarBrightness

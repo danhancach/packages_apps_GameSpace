@@ -24,6 +24,8 @@ data class SessionState(
     var packageName: String,
     var autoBrightness: Boolean? = null,
     var statusbarBrightness: Boolean? = null,
+    var brightness: Float? = null,
+    var brightnessModified: Boolean = false,
     var headsup: Boolean? = null,
     var ringerMode: Int = AudioManager.RINGER_MODE_NORMAL,
     var pulseBassHaptics: Int = 0,

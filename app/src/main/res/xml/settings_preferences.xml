@@ -50,6 +50,13 @@
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
+            android:key="gamespace_remember_manual_brightness"
+            android:title="@string/remember_manual_brightness_title"
+            android:summary="@string/remember_manual_brightness_summary"
+            android:dependency="gamespace_auto_brightness_disabled"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
             android:key="gamespace_stay_awake"
             android:title="@string/stay_awake_title"
             android:summary="@string/stay_awake_summary"
